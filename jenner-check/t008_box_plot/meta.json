@@ -1,0 +1,7 @@
+{
+  "bundle": "t008_box_plot",
+  "source_file": "lab-4/Ящичковая диаграмма.sas",
+  "source_blob_sha": "3d922aa52e22843886b08840e32fb250c630818d",
+  "source_commit": "0d55a82b091c26b98957add8e7f0972611899577",
+  "notes": "Lab script run as written. Only edit: SASHELP.CLASSFIT/AIRLINE libref swapped to WORK, with sample rows built in autoexec.sas."
+}

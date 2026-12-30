@@ -1,0 +1,118 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows standing in for SASHELP.CLASSFIT (not available outside SAS) */
+5          data work.classfit;
+6          	set sashelp.class;
+7          	Predict = -143.0269 + 3.8990 * Height;
+8          run;
+
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.CLASSFIT has 19 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+9
+10         /*
+11          *
+12          * Код задачи, сгенерированный в SAS Studio 3.8
+13          *
+14          * Время генерации '09.04.20, 21:31'
+15          * Кем сгенерирован 'u47238095'
+16          * Сгенерирован на сервере 'ODAWS02-EUW1.ODA.SAS.COM'
+17          * Сгенерирован на платформе SAS 'Linux LIN X64 3.10.0-1062.9.1.el7.x86_64'
+18          * Сгенерирован с SAS версии '9.04.01M6P11072018'
+19          * Браузер 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.163 Safari/537.36'
+20          * Веб-клиент 'https://odamid-euw1.oda.sas.com/SASStudio/main?locale=ru_RU&zone=GMT%252B03%253A00&https%3A%2F%2Fodamid-euw1.oda.sas.com%2FSASStudio%2F='
+21          *
+22          */
+23
+24         /* Вычислить диапазоны осей */
+25         proc means data=WORK.CLASSFIT noprint;
+26         	class Weight / order=data;
+27         	var Age predict;
+28         	output out=_BarLine_(where=(_type_ > 0)) mean(Age predict)=resp1 resp2;
+29         run;
+NOTE: There were 19 observations read from the data set WORK.CLASSFIT.
+NOTE: The data set WORK._BARLINE_ has 19 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         /* Вычислить минимальные и максимальные значения отклика (включить 0 в вычисления) */
+32         data _null_;
+33         	retain respmin 0 respmax 0;
+34         	retain respmin1 0 respmax1 0 respmin2 0 respmax2 0;
+35         	set _BarLine_ end=last;
+36         	respmin1=min(respmin1, resp1);
+37         	respmin2=min(respmin2, resp2);
+38         	respmax1=max(respmax1, resp1);
+39         	respmax2=max(respmax2, resp2);
+40
+41         	if last then
+42         		do;
+43         			call symputx ("respmin1", respmin1);
+44         			call symputx ("respmax1", respmax1);
+45         			call symputx ("respmin2", respmin2);
+46         			call symputx ("respmax2", respmax2);
+47         			call symputx ("respmin", min(respmin1, respmin2));
+48         			call symputx ("respmax", max(respmax1, respmax2));
+49         		end;
+50         run;
+
+NOTE: There were 19 observations read from the data set WORK._BARLINE_.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52         /* Определить макрос для смещения */
+53         %macro offset ();
+54         	%if %sysevalf(&respmin eq 0) %then
+55         		%do;
+56         			offsetmin=0 %end;
+57
+58         	%if %sysevalf(&respmax eq 0) %then
+59         		%do;
+60         			offsetmax=0 %end;
+61         %mend offset;
+62
+63         ods graphics / reset width=6.4in height=4.8in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+64
+65         proc sgplot data=WORK.CLASSFIT nocycleattrs;
+66         	vbar Weight / response=Age stat=mean;
+67         	vline Weight / response=predict stat=mean y2axis;
+68         	yaxis grid min=&respmin1 max=&respmax1 %offset();
+69         	y2axis min=&respmin2 max=&respmax2 %offset();
+70         	keylegend / location=outside;
+71         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+72
+73         ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+74
+75         proc datasets library=WORK noprint;
+76         	delete _BarLine_;
+77         	run;
+NOTE: Deleting WORK._BARLINE_ (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_heat_map",
+  "source_file": "lab-2/Тепловая карта.sas",
+  "source_blob_sha": "0231944a3098564a10f4b45421db8357d7bfb50b",
+  "source_commit": "0d55a82b091c26b98957add8e7f0972611899577",
+  "notes": "Lab script run as written. Only edit: SASHELP.CLASSFIT/AIRLINE libref swapped to WORK, with sample rows built in autoexec.sas."
+}

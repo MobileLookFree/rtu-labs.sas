@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30T07:39:07.694636Z",
+  "_captured_run_id": "r_221198ba4f944d20bf92f78b1c2d1cc1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.AIRLINE has 24 observations and 2 variables.",
+    "NOTE: Listing image output written to ./ods_output/sgplot.svg."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

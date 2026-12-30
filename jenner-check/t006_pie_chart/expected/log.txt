@@ -1,0 +1,65 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample rows standing in for SASHELP.CLASSFIT (not available outside SAS) */
+5          data work.classfit;
+6          	set sashelp.class;
+7          	Predict = -143.0269 + 3.8990 * Height;
+8          run;
+
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.CLASSFIT has 19 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+9
+10         /*
+11          *
+12          * Код задачи, сгенерированный в SAS Studio 3.8
+13          *
+14          * Время генерации '09.04.20, 21:30'
+15          * Кем сгенерирован 'u47238095'
+16          * Сгенерирован на сервере 'ODAWS02-EUW1.ODA.SAS.COM'
+17          * Сгенерирован на платформе SAS 'Linux LIN X64 3.10.0-1062.9.1.el7.x86_64'
+18          * Сгенерирован с SAS версии '9.04.01M6P11072018'
+19          * Браузер 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.163 Safari/537.36'
+20          * Веб-клиент 'https://odamid-euw1.oda.sas.com/SASStudio/main?locale=ru_RU&zone=GMT%252B03%253A00&https%3A%2F%2Fodamid-euw1.oda.sas.com%2FSASStudio%2F='
+21          *
+22          */
+23         /* Определить шаблон секторной диаграммы */
+24         proc template;
+25         	define statgraph SASStudio.Pie;
+26         		begingraph;
+27         		layout region;
+28         		piechart category=Age / group=Sex groupgap=2% datalabellocation=inside;
+29         		endlayout;
+30         		endgraph;
+31         	end;
+32         run;
+NOTE: STATGRAPH 'SASStudio.Pie' has been saved to: SASUSER.TEMPLAT
+NOTE: PROCEDURE TEMPLATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         ods graphics / reset width=6.4in height=4.8in imagemap;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=6.4in, height=4.8in, format=SVG).
+35
+36         proc sgrender template=SASStudio.Pie data=WORK.CLASSFIT;
+37         run;
+NOTE: PROCEDURE SGRENDER used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+38
+39         ods graphics / reset;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_data_filter",
+  "source_file": "lab-2/Фильтр данных.sas",
+  "source_blob_sha": "f19ae541bc514991ab4a2a58a6b1927d821cc354",
+  "source_commit": "0d55a82b091c26b98957add8e7f0972611899577",
+  "notes": "Lab script run as written. Only edit: SASHELP.CLASSFIT/AIRLINE libref swapped to WORK, with sample rows built in autoexec.sas."
+}
