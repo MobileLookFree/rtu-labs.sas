@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_bar_line_chart",
+  "source_file": "lab-4/Столбчато-линейная диаграмма.sas",
+  "source_blob_sha": "03e34428e566e04efdda3107b6972bbec762eb46",
+  "source_commit": "0d55a82b091c26b98957add8e7f0972611899577",
+  "notes": "Lab script run as written. Only edit: SASHELP.CLASSFIT/AIRLINE libref swapped to WORK, with sample rows built in autoexec.sas."
+}

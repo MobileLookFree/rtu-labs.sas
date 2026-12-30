@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30T07:39:07.705146Z",
+  "_captured_run_id": "r_175973721dd64060b383efc2710f1e07",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CLASSFIT has 19 observations and 6 variables.",
+    "NOTE: Listing image output written to ./ods_output/sgplot.svg."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

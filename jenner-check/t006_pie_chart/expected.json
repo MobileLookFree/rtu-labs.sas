@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30T07:39:07.699812Z",
+  "_captured_run_id": "r_20ccbefca0c544ff9b4e881dc613c8de",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CLASSFIT has 19 observations and 6 variables.",
+    "NOTE: STATGRAPH 'SASStudio.Pie' has been saved to: SASUSER.TEMPLAT"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

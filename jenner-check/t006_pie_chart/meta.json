@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_pie_chart",
+  "source_file": "lab-4/Секторная диаграмма.sas",
+  "source_blob_sha": "f16df31e54993b8f1be90ca9005c5e5d13bde8d9",
+  "source_commit": "0d55a82b091c26b98957add8e7f0972611899577",
+  "notes": "Lab script run as written. Only edit: SASHELP.CLASSFIT/AIRLINE libref swapped to WORK, with sample rows built in autoexec.sas."
+}

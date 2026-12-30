@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_bubble_chart",
+  "source_file": "lab-2/Пузырьковая диаграмма.sas",
+  "source_blob_sha": "5943ff8531435eb102ca3988089d280fce3f55b3",
+  "source_commit": "0d55a82b091c26b98957add8e7f0972611899577",
+  "notes": "Lab script run as written. Only edit: SASHELP.CLASSFIT/AIRLINE libref swapped to WORK, with sample rows built in autoexec.sas."
+}
